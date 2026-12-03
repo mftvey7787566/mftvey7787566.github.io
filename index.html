@@ -1,0 +1,561 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Физика.Задачник — Интерактивный сборник</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #eef2f7;
+            color: #222;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #1e3a5f;
+            color: #fff;
+            padding: 16px 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,.2);
+        }
+        .header-inner { max-width: 1000px; margin: 0 auto; }
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .logo { font-size: 22px; font-weight: bold; cursor: pointer; }
+        .badge {
+            background: rgba(255,255,255,.15);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 13px;
+        }
+        nav { display: flex; gap: 10px; flex-wrap: wrap; position: relative; }
+        nav button, .dropbtn {
+            background: rgba(255,255,255,.12);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,.25);
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        nav button:hover, .dropbtn:hover { background: rgba(255,255,255,.25); }
+
+        .dropdown { position: relative; }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #fff;
+            color: #222;
+            box-shadow: 0 4px 16px rgba(0,0,0,.2);
+            border-radius: 8px;
+            padding: 12px;
+            z-index: 20;
+            width: 300px;
+        }
+        .dropdown.open .dropdown-content { display: block; }
+        .dropdown-title { font-weight: bold; margin-bottom: 8px; }
+        .task-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+        }
+        .dropdown-content button {
+            background: #f0f4f8;
+            color: #222;
+            border: 1px solid #d0d8e0;
+        }
+        .dropdown-content button:hover { background: #d8e4f0; }
+
+        main { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 28px;
+            box-shadow: 0 2px 10px rgba(0,0,0,.08);
+        }
+        .card h2 { margin-bottom: 8px; }
+        .subtitle { color: #555; margin-bottom: 20px; }
+
+        .home-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+        }
+        .quick-card {
+            background: #f5f8fc;
+            border: 1px solid #dde6ef;
+            border-radius: 10px;
+            padding: 16px;
+            cursor: pointer;
+            transition: transform .15s, box-shadow .15s;
+        }
+        .quick-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 14px rgba(0,0,0,.12);
+        }
+        .quick-card h3 { margin-bottom: 6px; font-size: 16px; }
+        .quick-card p { color: #666; font-size: 14px; }
+
+        #content-window { display: none; }
+        .window-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .header-actions { display: flex; gap: 8px; }
+        .header-actions button, .task-actions button, .answer-row button {
+            background: #1e3a5f;
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .header-actions button:hover, .task-actions button:hover, .answer-row button:hover {
+            background: #2c5282;
+        }
+        .back-btn { background: #888; }
+        .back-btn:hover { background: #666; }
+
+        .topic-tag {
+            display: inline-block;
+            background: #e3edf7;
+            color: #1e3a5f;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+        .task-text {
+            background: #f9fafb;
+            border-left: 4px solid #1e3a5f;
+            padding: 14px 16px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+        .answer-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin: 16px 0;
+        }
+        .answer-row input {
+            padding: 8px 12px;
+            border: 1px solid #c5cfd8;
+            border-radius: 8px;
+            font-size: 15px;
+            width: 160px;
+        }
+        .result { margin: 10px 0; font-weight: bold; font-size: 16px; }
+        .result.ok   { color: #1a7f37; }
+        .result.err  { color: #c62828; }
+        .result.warn { color: #b26a00; }
+
+        .task-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+        .solution {
+            display: none;
+            margin-top: 16px;
+            padding: 16px;
+            background: #f5f7fa;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+        .solution h3 { margin-bottom: 8px; }
+
+        .section-block { margin-bottom: 20px; }
+        .section-block h3 { margin-bottom: 10px; }
+        .section-block .task-grid { grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); }
+        .section-block button {
+            background: #eef3f8;
+            color: #1e3a5f;
+            border: 1px solid #cdd9e4;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .section-block button:hover { background: #d9e6f2; }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .data-table th, .data-table td {
+            border: 1px solid #d5dde5;
+            padding: 8px 12px;
+            text-align: left;
+            font-size: 14px;
+        }
+        .data-table th { background: #eef3f8; }
+
+        .empty-note { color: #777; padding: 10px 0; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="header-top">
+                <div class="logo" onclick="goHome()">⚛️ Физика.Задачник</div>
+                <div class="badge">7–11 классы • Подготовка к ОГЭ и ЕГЭ</div>
+            </div>
+
+            <nav>
+                <div class="dropdown">
+                    <button class="dropbtn" type="button">🔢 Номера задач ▼</button>
+                    <div class="dropdown-content">
+                        <div class="dropdown-title">Выберите задачу:</div>
+                        <div class="task-grid" id="nav-task-grid">
+                            <button type="button" onclick="openTask(1)">№ 1</button>
+                            <button type="button" onclick="openTask(2)">№ 2</button>
+                            <button type="button" onclick="openTask(3)">№ 3</button>
+                            <button type="button" onclick="openTask(4)">№ 4</button>
+                            <button type="button" onclick="openTask(5)">№ 5</button>
+                            <button type="button" onclick="openTask(6)">№ 6</button>
+                            <button type="button" onclick="openTask(7)">№ 7</button>
+                            <button type="button" onclick="openTask(8)">№ 8</button>
+                            <button type="button" onclick="openTask(9)">№ 9</button>
+                            <button type="button" onclick="openTask(10)">№ 10</button>
+                            <button type="button" onclick="openTask(11)">№ 11</button>
+                            <button type="button" onclick="openTask(12)">№ 12</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" onclick="openSection('topics')">📚 Разделы физики</button>
+                <button type="button" onclick="openSection('formulas')">📐 Шпаргалка формул</button>
+                <button type="button" onclick="openSection('constants')">📊 Таблица констант</button>
+                <button type="button" onclick="openSection('favorites')">⭐ Избранное</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div id="home-screen">
+            <div class="card">
+                <h2>Добро пожаловать в интерактивный сборник задач!</h2>
+                <p class="subtitle">Решайте задачи по механике, термодинамике и электричеству, проверяйте ответы мгновенно и пользуйтесь встроенными справочниками.</p>
+
+                <div class="home-grid">
+                    <div class="quick-card" onclick="openTask(1)">
+                        <h3>🚀 Начать с Задачи №1</h3>
+                        <p>Кинематика: расчет средней скорости движения автомобиля.</p>
+                    </div>
+                    <div class="quick-card" onclick="openSection('topics')">
+                        <h3>📚 Выбрать по теме</h3>
+                        <p>Механика, МКТ и термодинамика, Электродинамика.</p>
+                    </div>
+                    <div class="quick-card" onclick="openSection('formulas')">
+                        <h3>📐 Шпаргалка формул</h3>
+                        <p>Все ключевые формулы школьного курса в одном месте.</p>
+                    </div>
+                    <div class="quick-card" onclick="openSection('constants')">
+                        <h3>📊 Таблица констант</h3>
+                        <p>Ускорение свободного падения, плотности и теплоемкости.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="content-window">
+            <div class="window-header">
+                <h2 id="window-title">Заголовок</h2>
+                <div class="header-actions" id="header-actions"></div>
+            </div>
+            <div id="window-body"></div>
+        </div>
+    </main>
+
+    <script>
+        var tasksData = {
+            1: {
+                topic: "Механика • Кинематика",
+                text: "Автомобиль проехал первую половину пути со скоростью 60 км/ч, а вторую половину пути — со скоростью 40 км/ч. Найдите среднюю путевую скорость автомобиля на всем участке пути (в км/ч).",
+                answer: 48,
+                unit: "км/ч",
+                solution: "Пусть весь путь равен 2S. Время на первом участке t1 = S / 60, на втором t2 = S / 40. Средняя скорость v = 2S / (t1 + t2) = 2 / (1/60 + 1/40) = 48 км/ч."
+            },
+            2: {
+                topic: "Механика • Кинематика",
+                text: "Тело свободно падает с высоты 80 м без начальной скорости. Сколько времени (в секундах) длится падение? Принять g = 10 м/с².",
+                answer: 4,
+                unit: "с",
+                solution: "Используем формулу высоты при свободном падении: h = (g * t²) / 2. Отсюда t = √(2h / g) = √(160 / 10) = 4 с."
+            },
+            3: {
+                topic: "Механика • Динамика",
+                text: "На тело массой 5 кг действует горизонтальная сила 20 Н. Коэффициент трения скольжения равен 0,2. Найдите ускорение тела (в м/с²). Принять g = 10 м/с².",
+                answer: 2,
+                unit: "м/с²",
+                solution: "Сила трения F_тр = 0,2 * 5 * 10 = 10 Н. По второму закону Ньютона: 5 * a = 20 - 10 => a = 2 м/с²."
+            },
+            4: {
+                topic: "Механика • Законы сохранения",
+                text: "Снаряд массой 2 кг, летящий горизонтально со скоростью 50 м/с, попадает в неподвижную тележку с песком массой 8 кг и застревает в ней. Какую скорость (в м/с) приобретет тележка?",
+                answer: 10,
+                unit: "м/с",
+                solution: "По закону сохранения импульса: 2 * 50 = (2 + 8) * u => 100 = 10 * u => u = 10 м/с."
+            },
+            5: {
+                topic: "МКТ и термодинамика",
+                text: "Какое количество теплоты (в кДж) необходимо для нагревания алюминиевой детали массой 2 кг от 20 °C до 70 °C? Удельная теплоемкость алюминия 900 Дж/(кг·°C).",
+                answer: 90,
+                unit: "кДж",
+                solution: "Q = c * m * ΔT = 900 * 2 * (70 - 20) = 90 000 Дж = 90 кДж."
+            },
+            6: {
+                topic: "МКТ и термодинамика",
+                text: "В ходе изотермического процесса давление идеального газа увеличили в 3 раза. Во сколько раз уменьшился объем газа?",
+                answer: 3,
+                unit: "раз(а)",
+                solution: "По закону Бойля-Мариотта (T = const): P1 * V1 = P2 * V2. Так как давление выросло в 3 раза, объем уменьшился в 3 раза."
+            },
+            7: {
+                topic: "МКТ и термодинамика",
+                text: "КПД тепловой машины равен 25%. За цикл рабочее тело получает от нагревателя 400 Дж теплоты. Какую полезную работу (в Дж) совершает машина за цикл?",
+                answer: 100,
+                unit: "Дж",
+                solution: "A = η * Q_н = 0,25 * 400 = 100 Дж."
+            },
+            8: {
+                topic: "Электродинамика",
+                text: "Участок цепи состоит из двух резисторов сопротивлением 6 Ом и 3 Ом, соединенных параллельно. Найдите общее сопротивление участка (в Ом).",
+                answer: 2,
+                unit: "Ом",
+                solution: "При параллельном соединении: R_общ = (6 * 3) / (6 + 3) = 18 / 9 = 2 Ом."
+            },
+            9: {
+                topic: "Электродинамика",
+                text: "Сила тока в проводнике сопротивлением 15 Ом равна 2 А. Какое количество теплоты (в Дж) выделится в проводнике за 10 секунд?",
+                answer: 600,
+                unit: "Дж",
+                solution: "По закону Джоуля-Ленца: Q = I² * R * t = 4 * 15 * 10 = 600 Дж."
+            },
+            10: {
+                topic: "Электродинамика",
+                text: "Напряжение на концах проводника равно 12 В, а сила тока в нем 0,5 А. Чему равно сопротивление проводника (в Ом)?",
+                answer: 24,
+                unit: "Ом",
+                solution: "По закону Ома для участка цепи: R = U / I = 12 / 0,5 = 24 Ом."
+            },
+            11: {
+                topic: "Оптика и колебания",
+                text: "Период колебаний математического маятника равен 0,2 с. Чему равна частота колебаний (в Гц)?",
+                answer: 5,
+                unit: "Гц",
+                solution: "Частота обратна периоду: ν = 1 / T = 1 / 0,2 = 5 Гц."
+            },
+            12: {
+                topic: "Оптика и колебания",
+                text: "Предмет находится на расстоянии 30 см от собирающей линзы с фокусным расстоянием 15 см. На каком расстоянии от линзы (в см) получится изображение?",
+                answer: 30,
+                unit: "см",
+                solution: "Формула тонкой линзы: 1/F = 1/d + 1/f => 1/15 = 1/30 + 1/f => f = 30 см."
+            }
+        };
+
+        var favorites = [];
+        try {
+            favorites = JSON.parse(localStorage.getItem('phys_favs')) || [];
+        } catch (e) {
+            favorites = [];
+        }
+
+        function showWindow(title, actionsHtml, bodyHtml) {
+            document.getElementById('home-screen').style.display = 'none';
+            var win = document.getElementById('content-window');
+            win.style.display = 'block';
+            document.getElementById('window-title').textContent = title;
+            document.getElementById('header-actions').innerHTML = actionsHtml + '<button type="button" class="back-btn" onclick="goHome()">← На главную</button>';
+            document.getElementById('window-body').innerHTML = bodyHtml;
+        }
+
+        function goHome() {
+            document.getElementById('content-window').style.display = 'none';
+            document.getElementById('home-screen').style.display = 'block';
+        }
+
+        function openTask(num) {
+            var t = tasksData[num];
+            if (!t) return;
+            var isFav = favorites.indexOf(num) !== -1;
+
+            var html =
+                '<p class="topic-tag">' + t.topic + '</p>' +
+                '<div class="task-text"><p>' + t.text + '</p></div>' +
+                '<div class="answer-row">' +
+                    '<label for="answer-input">Ваш ответ (' + t.unit + '):</label>' +
+                    '<input type="text" id="answer-input" placeholder="Например: 42">' +
+                    '<button type="button" onclick="checkAnswer(' + num + ')">Проверить</button>' +
+                '</div>' +
+                '<div id="answer-result"></div>' +
+                '<div class="task-actions">' +
+                    '<button type="button" onclick="toggleSolution()">Показать решение</button>' +
+                    '<button type="button" onclick="toggleFavorite(' + num + ')">' +
+                        (isFav ? '★ Убрать из избранного' : '⭐ В избранное') +
+                    '</button>' +
+                    (num > 1  ? '<button type="button" onclick="openTask(' + (num - 1) + ')">← № ' + (num - 1) + '</button>' : '') +
+                    (num < 12 ? '<button type="button" onclick="openTask(' + (num + 1) + ')">№ ' + (num + 1) + ' →</button>' : '') +
+                '</div>' +
+                '<div class="solution" id="solution-box">' +
+                    '<h3>Решение</h3><p>' + t.solution + '</p>' +
+                    '<p><strong>Ответ: ' + t.answer + ' ' + t.unit + '</strong></p>' +
+                '</div>';
+
+            showWindow('Задача № ' + num, '', html);
+
+            var input = document.getElementById('answer-input');
+            input.focus();
+            input.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter') checkAnswer(num);
+            });
+        }
+
+        function checkAnswer(num) {
+            var t = tasksData[num];
+            var raw = document.getElementById('answer-input').value.replace(',', '.').trim();
+            var result = document.getElementById('answer-result');
+
+            if (raw === '' || isNaN(parseFloat(raw))) {
+                result.innerHTML = '<p class="result warn">Введите число 🙃</p>';
+                return;
+            }
+            if (Math.abs(parseFloat(raw) - t.answer) < 0.01) {
+                result.innerHTML = '<p class="result ok">✅ Верно!</p>';
+            } else {
+                result.innerHTML = '<p class="result err">❌ Неверно. Попробуйте ещё раз или посмотрите решение.</p>';
+            }
+        }
+
+        function toggleSolution() {
+            var box = document.getElementById('solution-box');
+            var btn = document.querySelector('.task-actions button');
+            if (box.style.display === 'block') {
+                box.style.display = 'none';
+                btn.textContent = 'Показать решение';
+            } else {
+                box.style.display = 'block';
+                btn.textContent = 'Скрыть решение';
+            }
+        }
+
+        function saveFavorites() {
+            try {
+                localStorage.setItem('phys_favs', JSON.stringify(favorites));
+            } catch (e) { /* приватный режим — игнорируем */ }
+        }
+
+        function toggleFavorite(num) {
+            var i = favorites.indexOf(num);
+            if (i === -1) favorites.push(num); else favorites.splice(i, 1);
+            saveFavorites();
+            openTask(num); // перерисовываем кнопку
+        }
+
+        var sectionsData = {
+            topics: {
+                title: '📚 Разделы физики',
+                render: function () {
+                    var groups = {};
+                    Object.keys(tasksData).forEach(function (n) {
+                        var topic = tasksData[n].topic;
+                        (groups[topic] = groups[topic] || []).push(Number(n));
+                    });
+                    var html = '';
+                    Object.keys(groups).forEach(function (topic) {
+                        html += '<div class="section-block"><h3>' + topic + '</h3><div class="task-grid">';
+                        groups[topic].forEach(function (n) {
+                            html += '<button type="button" onclick="openTask(' + n + ')">№ ' + n + '</button>';
+                        });
+                        html += '</div></div>';
+                    });
+                    return html;
+                }
+            },
+            formulas: {
+                title: '📐 Шпаргалка формул',
+                render: function () {
+                    return '<table class="data-table">' +
+                        '<tr><th>Формула</th><th>Что это</th></tr>' +
+                        '<tr><td>v = S / t</td><td>Средняя скорость</td></tr>' +
+                        '<tr><td>h = g·t² / 2</td><td>Высота при свободном падении</td></tr>' +
+                        '<tr><td>F = m·a</td><td>Второй закон Ньютона</td></tr>' +
+                        '<tr><td>F<sub>тр</sub> = μ·N</td><td>Сила трения скольжения</td></tr>' +
+                        '<tr><td>p = m·v</td><td>Импульс тела</td></tr>' +
+                        '<tr><td>Q = c·m·ΔT</td><td>Количество теплоты при нагревании</td></tr>' +
+                        '<tr><td>P·V = const</td><td>Закон Бойля–Мариотта (T = const)</td></tr>' +
+                        '<tr><td>η = A / Q<sub>н</sub></td><td>КПД тепловой машины</td></tr>' +
+                        '<tr><td>I = U / R</td><td>Закон Ома для участка цепи</td></tr>' +
+                        '<tr><td>Q = I²·R·t</td><td>Закон Джоуля–Ленца</td></tr>' +
+                        '<tr><td>R = R₁·R₂ / (R₁ + R₂)</td><td>Параллельное соединение резисторов</td></tr>' +
+                        '<tr><td>ν = 1 / T</td><td>Частота колебаний</td></tr>' +
+                        '<tr><td>1 / F = 1 / d + 1 / f</td><td>Формула тонкой линзы</td></tr>' +
+                    '</table>';
+                }
+            },
+            constants: {
+                title: '📊 Таблица констант',
+                render: function () {
+                    return '<table class="data-table">' +
+                        '<tr><th>Величина</th><th>Значение</th></tr>' +
+                        '<tr><td>Ускорение свободного падения g</td><td>9,8 м/с² (в задачах ≈ 10)</td></tr>' +
+                        '<tr><td>Плотность воды</td><td>1000 кг/м³</td></tr>' +
+                        '<tr><td>Плотность алюминия</td><td>2700 кг/м³</td></tr>' +
+                        '<tr><td>Удельная теплоемкость воды</td><td>4200 Дж/(кг·°C)</td></tr>' +
+                        '<tr><td>Удельная теплоемкость алюминия</td><td>900 Дж/(кг·°C)</td></tr>' +
+                        '<tr><td>Нормальное атмосферное давление</td><td>100 кПа</td></tr>' +
+                        '<tr><td>Скорость света в вакууме</td><td>3·10⁸ м/с</td></tr>' +
+                        '<tr><td>Элементарный заряд e</td><td>1,6·10⁻¹⁹ Кл</td></tr>' +
+                    '</table>';
+                }
+            },
+            favorites: {
+                title: '⭐ Избранное',
+                render: function () {
+                    if (!favorites.length) {
+                        return '<p class="empty-note">Здесь пока пусто. Откройте любую задачу и нажмите «⭐ В избранное» — она появится здесь.</p>';
+                    }
+                    var html = '<div class="task-grid">';
+                    favorites.sort(function (a, b) { return a - b; }).forEach(function (n) {
+                        html += '<button type="button" onclick="openTask(' + n + ')">№ ' + n + ' — ' + tasksData[n].topic + '</button>';
+                    });
+                    return html + '</div>';
+                }
+            }
+        };
+
+        function openSection(key) {
+            var s = sectionsData[key];
+            if (!s) return;
+            showWindow(s.title, '', s.render());
+        }
+
+        /* Выпадающее меню с номерами задач */
+        document.querySelector('.dropbtn').addEventListener('click', function (e) {
+            e.stopPropagation();
+            this.parentElement.classList.toggle('open');
+        });
+        document.addEventListener('click', function () {
+            var dd = document.querySelector('.dropdown');
+            if (dd) dd.classList.remove('open');
+        });
+    </script>
+</body>
+</html>
