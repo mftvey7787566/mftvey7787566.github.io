@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Задачи ЕГЭ по физике — Часть 2</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg, #eef2f3 0%, #d9e2ec 100%);
+      color: #1f2933;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 40px 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+
+    h2 { font-size: 24px; color: #102a43; }
+
+    /* ---------- Главное меню ---------- */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #3b82f6 100%);
+      color: white;
+      border-radius: 14px;
+      padding: 40px 20px 30px;
+      margin-bottom: 25px;
+    }
+    .hero h1 { font-size: 34px; margin-bottom: 10px; }
+    .hero .subtitle { font-size: 16px; opacity: 0.9; margin-bottom: 25px; }
+
+    .stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; }
+    .stat { background: rgba(255, 255, 255, 0.15); border-radius: 10px; padding: 10px 22px; }
+    .stat b { display: block; font-size: 24px; }
+    .stat span { font-size: 13px; opacity: 0.9; }
+
+    .progress-panel {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 25px;
+      text-align: left;
+    }
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      color: #334e68;
+      font-size: 16px;
+    }
+    .bar { height: 12px; background: #e2e8f0; border-radius: 6px; overflow: hidden; }
+    .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #22c55e, #16a34a); transition: width 0.4s; }
+    .progress-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+    .random-btn {
+      background: #2563eb; color: white; border: none; border-radius: 8px;
+      padding: 10px 18px; font-size: 15px; font-weight: 600; cursor: pointer;
+    }
+    .random-btn:hover { background: #1d4ed8; }
+
+    .reset-btn {
+      background: #f0f4f8; color: #64748b; border: none; border-radius: 8px;
+      padding: 10px 18px; font-size: 14px; cursor: pointer;
+    }
+    .reset-btn:hover { background: #fee2e2; color: #b91c1c; }
+
+    .section-title { font-size: 18px; color: #334e68; text-align: left; margin: 0 0 15px 5px; }
+
+    .buttons-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+    @media (max-width: 650px) { .buttons-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .task-card {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 20px 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .task-card:hover {
+      border-color: #2563eb;
+      background: #ffffff;
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(37, 99, 235, 0.15);
+    }
+    .task-card .num {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: #2563eb; color: white; font-size: 28px; font-weight: bold;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .task-card .name { font-size: 15px; font-weight: 600; color: #1e293b; }
+    .task-card .pts { font-size: 13px; color: #627d98; }
+    .task-card .done-count { font-size: 13px; color: #16a34a; font-weight: 600; }
+
+    .materials { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    @media (max-width: 650px) { .materials { grid-template-columns: 1fr; } }
+
+    .ref-card {
+      width: 100%;
+      background: #fff7ed;
+      border: 2px solid #fdba74;
+      border-radius: 14px;
+      padding: 18px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex; align-items: center; justify-content: center;
+      gap: 15px;
+      text-align: left;
+    }
+    .ref-card:hover { background: #ffedd5; transform: translateY(-3px); box-shadow: 0 8px 16px rgba(234, 88, 12, 0.15); }
+    .ref-card .icon { font-size: 34px; }
+    .ref-card .name { font-size: 18px; font-weight: 700; color: #9a3412; }
+    .ref-card .desc { font-size: 14px; color: #c2410c; }
+
+    .ref-card.formulas { background: #f5f3ff; border-color: #c4b5fd; }
+    .ref-card.formulas:hover { background: #ede9fe; box-shadow: 0 8px 16px rgba(124, 58, 237, 0.15); }
+    .ref-card.formulas .name { color: #5b21b6; }
+    .ref-card.formulas .desc { color: #7c3aed; }
+
+    /* ---------- Экраны ---------- */
+    #result, #task-window, #reference, #formulas { display: none; text-align: left; }
+
+    .top-bar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #f0f4f8;
+    }
+    .top-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .back-btn {
+      background: #f0f4f8; color: #334e68; border: none; border-radius: 8px;
+      padding: 10px 18px; font-size: 16px; font-weight: 600; cursor: pointer; transition: background 0.2s;
+    }
+    .back-btn:hover { background: #d9e2ec; }
+
+    .ref-btn {
+      background: #fff7ed; color: #c2410c; border: 1px solid #fdba74; border-radius: 8px;
+      padding: 10px 16px; font-size: 15px; font-weight: 600; cursor: pointer;
+    }
+    .ref-btn:hover { background: #ffedd5; }
+
+    .formulas-btn {
+      background: #f5f3ff; color: #6d28d9; border: 1px solid #c4b5fd; border-radius: 8px;
+      padding: 10px 16px; font-size: 15px; font-weight: 600; cursor: pointer;
+    }
+    .formulas-btn:hover { background: #ede9fe; }
+
+    .nav-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 20px; }
+    .nav-btn {
+      background: #eff6ff; color: #2563eb; border: none; border-radius: 8px;
+      padding: 10px 16px; font-size: 15px; font-weight: 600; cursor: pointer;
+    }
+    .nav-btn:hover { background: #2563eb; color: #ffffff; }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; background: #eff6ff; color: #2563eb; }
+    #nav-info { color: #627d98; font-size: 15px; }
+
+    #list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 15px; }
+
+    .zadacha {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px;
+      display: flex; justify-content: space-between; align-items: center; transition: all 0.2s ease;
+    }
+    .zadacha:hover { border-color: #2563eb; background: #ffffff; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); }
+    .zadacha.done { background: #f0fdf4; border-color: #86efac; }
+    .zadacha.done .var-info { color: #15803d; }
+
+    .var-info { font-weight: 600; color: #1e293b; font-size: 16px; }
+
+    .open-btn {
+      background: #eff6ff; color: #2563eb; border: none; padding: 8px 14px; border-radius: 6px;
+      font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    }
+    .open-btn:hover { background: #2563eb; color: #ffffff; }
+
+    #task-content img, #solution-content img {
+      width: 100%; border: 1px solid #cbd5e1; border-radius: 8px;
+    }
+
+    .answer-box { margin-top: 25px; padding: 20px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; }
+    .answer-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .answer-row label { font-weight: 600; color: #1e293b; }
+
+    #answer-input { font-size: 18px; padding: 10px 14px; width: 200px; border: 2px solid #cbd5e1; border-radius: 8px; }
+    #answer-input:focus { outline: none; border-color: #2563eb; }
+    #unit-label { font-size: 18px; color: #475569; }
+
+    .check-btn {
+      background: #2563eb; color: white; border: none; border-radius: 8px;
+      padding: 11px 20px; font-size: 16px; font-weight: 600; cursor: pointer;
+    }
+    .check-btn:hover { background: #1d4ed8; }
+
+    #mark-btn {
+      display: none; margin-top: 12px;
+      background: #f0fdf4; color: #15803d; border: 1px solid #86efac; border-radius: 8px;
+      padding: 10px 16px; font-size: 15px; font-weight: 600; cursor: pointer;
+    }
+    #mark-btn:hover { background: #dcfce7; }
+
+    .hint { margin-top: 10px; font-size: 14px; color: #627d98; }
+    #answer-result { margin-top: 15px; font-size: 18px; font-weight: 600; }
+    .ok   { color: #15803d; }
+    .bad  { color: #b91c1c; }
+    .warn { color: #b45309; }
+
+    .solution-btn {
+      margin-top: 20px; background: #eff6ff; color: #2563eb; border: none; border-radius: 8px;
+      padding: 12px 20px; font-size: 16px; font-weight: 600; cursor: pointer;
+    }
+    .solution-btn:hover { background: #2563eb; color: #ffffff; }
+    #solution-content { margin-top: 20px; }
+
+    /* ---------- Справочные данные ---------- */
+    .ref-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
+    .ref-section { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; }
+    .ref-section h3 { font-size: 17px; color: #1d4ed8; margin-bottom: 10px; }
+    .ref-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    .ref-table th {
+      text-align: left; color: #627d98; font-size: 13px; font-weight: 600;
+      padding: 6px 8px; border-bottom: 2px solid #cbd5e1;
+    }
+    .ref-table td { padding: 7px 8px; border-bottom: 1px solid #e2e8f0; }
+    .ref-table tr:last-child td { border-bottom: none; }
+    .ref-table td:last-child { text-align: right; white-space: nowrap; }
+    .ref-table th:last-child { text-align: right; }
+    .ref-note { margin-top: 10px; font-size: 14px; color: #475569; }
+
+    /* ---------- Кодификатор (формулы) ---------- */
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+    .tab-btn {
+      background: #f0f4f8; color: #334e68; border: none; border-radius: 8px;
+      padding: 10px 16px; font-size: 15px; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn:hover { background: #e2e8f0; }
+    .tab-btn.active { background: #6d28d9; color: #ffffff; }
+
+    .f-group h3 { font-size: 18px; color: #5b21b6; margin: 24px 0 10px; }
+    .f-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+    .f {
+      background: #faf9ff;
+      border: 1px solid #e4defa;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-family: "Cambria Math", Cambria, "Times New Roman", serif;
+      font-size: 18px;
+      line-height: 2.1;
+      overflow-x: auto;
+    }
+    .f sub, .f sup { line-height: 0; font-size: 0.7em; }
+
+    .fr { display: inline-flex; flex-direction: column; text-align: center; vertical-align: middle; margin: 0 3px; line-height: 1.35; }
+    .fr .num { border-bottom: 1px solid currentColor; padding: 0 4px; }
+    .fr .den { padding: 0 4px; }
+    .rt-in { border-top: 1px solid currentColor; padding: 0 2px; }
+    .vec { position: relative; display: inline-block; }
+    .vec::before {
+      content: "→"; position: absolute; left: 0; right: 0; top: -0.8em;
+      text-align: center; font-size: 0.65em; line-height: 1;
+    }
+    .ov { text-decoration: overline; }
+    .iso { display: inline-flex; flex-direction: column; font-size: 0.65em; line-height: 1; vertical-align: middle; margin-right: 1px; }
+    .iso i { font-style: normal; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- 1. Главная страница -->
+    <div id="main">
+      <div class="hero">
+        <h1>Задачи ЕГЭ по физике</h1>
+        <p class="subtitle">Сборник М. Ю. Демидовой • Вторая часть</p>
+        <div class="stats">
+          <div class="stat"><b>30</b><span>вариантов</span></div>
+          <div class="stat"><b>6</b><span>заданий</span></div>
+          <div class="stat"><b>180</b><span>решений</span></div>
+        </div>
+      </div>
+
+      <div class="progress-panel">
+        <div class="progress-top">
+          <span>Ваш прогресс</span>
+          <b id="progress-text">0 из 180</b>
+        </div>
+        <div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
+        <div class="progress-actions">
+          <button class="random-btn" onclick="openRandomTask()">🎲 Случайная задача</button>
+          <button class="reset-btn" onclick="resetProgress()">Сбросить прогресс</button>
+        </div>
+      </div>
+
+      <p class="section-title">Выберите номер задания</p>
+      <div class="buttons-grid">
+        <div class="task-card" onclick="showVariants(21)">
+          <div class="num">21</div><div class="name">Качественная задача</div><div class="pts">3 балла</div>
+          <div class="done-count" id="done-21"></div>
+        </div>
+        <div class="task-card" onclick="showVariants(22)">
+          <div class="num">22</div><div class="name">Расчётная задача</div><div class="pts">2 балла</div>
+          <div class="done-count" id="done-22"></div>
+        </div>
+        <div class="task-card" onclick="showVariants(23)">
+          <div class="num">23</div><div class="name">Расчётная задача</div><div class="pts">2 балла</div>
+          <div class="done-count" id="done-23"></div>
+        </div>
+        <div class="task-card" onclick="showVariants(24)">
+          <div class="num">24</div><div class="name">Расчётная задача</div><div class="pts">3 балла</div>
+          <div class="done-count" id="done-24"></div>
+        </div>
+        <div class="task-card" onclick="showVariants(25)">
+          <div class="num">25</div><div class="name">Расчётная задача</div><div class="pts">3 балла</div>
+          <div class="done-count" id="done-25"></div>
+        </div>
+        <div class="task-card" onclick="showVariants(26)">
+          <div class="num">26</div><div class="name">Расчётная задача</div><div class="pts">4 балла</div>
+          <div class="done-count" id="done-26"></div>
+        </div>
+      </div>
+
+      <p class="section-title">Материалы</p>
+      <div class="materials">
+        <div class="ref-card" onclick="openReference('main')">
+          <div class="icon">📋</div>
+          <div>
+            <div class="name">Справочные данные</div>
+            <div class="desc">Приставки, константы, плотности, теплоёмкости</div>
+          </div>
+        </div>
+        <div class="ref-card formulas" onclick="openFormulas('main')">
+          <div class="icon">∑</div>
+          <div>
+            <div class="name">Кодификатор: формулы</div>
+            <div class="desc">Все формулы по разделам физики</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Список из 30 вариантов -->
+    <div id="result">
+      <div class="top-bar">
+        <button class="back-btn" onclick="goToMain()">← К выбору заданий</button>
+        <h2 id="variants-title"></h2>
+      </div>
+      <div id="list"></div>
+    </div>
+
+    <!-- 3. Окно задачи -->
+    <div id="task-window">
+      <div class="top-bar">
+        <button class="back-btn" onclick="goToVariants()">← К списку вариантов</button>
+        <h2 id="task-window-title"></h2>
+        <div class="top-buttons">
+          <button class="ref-btn" onclick="openReference('task-window')">📋 Справочные данные</button>
+          <button class="formulas-btn" onclick="openFormulas('task-window')">∑ Формулы</button>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button class="nav-btn" id="prev-btn" onclick="prevVariant()">← Предыдущий вариант</button>
+        <span id="nav-info"></span>
+        <button class="nav-btn" id="next-btn" onclick="nextVariant()">Следующий вариант →</button>
+      </div>
+
+      <div id="task-content"></div>
+
+      <div class="answer-box" id="answer-box">
+        <div class="answer-row" id="answer-row">
+          <label for="answer-input">Ваш ответ:</label>
+          <input type="text" id="answer-input" placeholder="например, 2,5" onkeydown="if (event.key === 'Enter') checkAnswer()">
+          <span id="unit-label"></span>
+          <button class="check-btn" onclick="checkAnswer()">Проверить</button>
+        </div>
+        <p class="hint" id="answer-hint"></p>
+        <p id="answer-result"></p>
+        <button id="mark-btn" onclick="toggleMark()"></button>
+      </div>
+
+      <button class="solution-btn" id="solution-btn" onclick="toggleSolution()">Показать решение</button>
+      <div id="solution-content"></div>
+    </div>
+
+    <!-- 4. Справочные данные -->
+    <div id="reference">
+      <div class="top-bar">
+        <button class="back-btn" onclick="closeReference()">← Назад</button>
+        <h2>Справочные данные</h2>
+      </div>
+      <div class="ref-grid" id="ref-body"></div>
+    </div>
+
+    <!-- 5. Кодификатор — формулы -->
+    <div id="formulas">
+      <div class="top-bar">
+        <button class="back-btn" onclick="closeFormulas()">← Назад</button>
+        <h2>Кодификатор: формулы</h2>
+      </div>
+      <div class="tabs" id="formula-tabs"></div>
+      <div id="formula-body"></div>
+    </div>
+
+  </div>
+
+  <script>
+    var currentTaskNumber = 21;
+    var currentVariant = 1;
+    var totalVariants = 30;
+
+    // ---------- ДАННЫЕ: верные ответы ----------
+    // answers[номер задачи][номер варианта - 1] = [единица измерения, ответ, (ещё допустимый вид ответа)]
+    // Если ответов два (например, R1 и R2), они записаны массивом: [10, 20]
+    // null означает, что ответ в книге записан формулой и сайт его проверить не может
+    var answers = {
+      22: [
+        ["м/с²", 5], ["м/с²", 5], ["Н", 20], ["м/с", 0.5], ["м", 0.31],
+        ["м", 0.3], ["кг/м³", 925], ["кг/м³", 800], ["м/с", 1], ["м/с", 0.2],
+        ["м/с", 1.6], ["м/с", 1.4], ["м/с²", 2.5], ["Н/м", 160], ["г", 50],
+        ["см", 20], ["кг/м³", 850], ["", 0.54], ["Н", 0.1], ["Н", 0.9],
+        ["м/с", 5], ["м", 1000], ["кг/м³", 800], ["кг", 1.2], ["Н", 12],
+        ["", 0.16], ["кг", 2.4], ["кг", 2.5], ["м/с", 1], ["м/с", 2]
+      ],
+      23: [
+        ["К", 184], ["кПа", 223], ["кг/м³", 1.35], ["К", 321], ["Дж", 7500],
+        ["Дж", 5700], ["с", 235], ["кг", 0.2], ["", 1 / 6], ["", 0.2],
+        ["м/с", 500], ["Па", 90000], ["%", 59, 0.59], ["%", 42, 0.42], ["мг", 28],
+        ["%", 50, 0.5], ["Вт", 570], ["мин", 15], ["°C", 71], ["г", 120],
+        ["К", 433], ["К", 308], ["кДж", 4], ["кДж", 20], ["кг", 0.28],
+        ["°C", 44], ["г", 210], ["г", 630], ["кг", 0.5], ["г", 215]
+      ],
+      24: [
+        null, null, ["%", 60, 0.6], ["%", 80, 0.8], ["кг", 1.2],
+        ["кг", 0.03], ["м", 8], ["м", 1], ["", 12.3], ["", 13.3],
+        ["Н", 3], ["Дж", 24], ["Па", 152000], ["К", 289], ["К", 350],
+        ["кДж", 7.5], ["", 2], ["%", 30, 0.3], ["кДж", 21], ["кДж", 14],
+        null, null, ["%", 67.5, 0.675], ["%", 36, 0.36], ["К", 301],
+        ["кДж", 50], ["кг", 0.8], ["см", 1.1], null, null
+      ],
+      25: [
+        ["Ом", [10, 20]], ["Ом", [20, 40]], ["А", 2.5], ["м/с²", 1.9], ["Кл", 3.1e-9],
+        ["кг", 8.1e-4], ["В", 4.5], ["Ом", 0.5], ["А", 2.5], ["м/с²", 1.9],
+        ["Тл", 1], ["Н", 1], null, null, ["Ом", 1.3],
+        ["В", 2.9], ["Ом", [4, 9]], ["Ом", [20, 10]], ["В", 4], ["В", 50],
+        ["мкФ", 1], ["мкФ", 7.5], ["Вт", 3.7], ["В", 6], ["Ом", 0.06],
+        ["Н", 1.54], ["м/с", 1], ["Ом", 0.06], ["мкДж", 59], ["мм²", 0.072]
+      ],
+      26: [
+        ["кДж", 250], ["кг", 4.8], ["°", 45], ["", 0.29], ["кг", 0.3],
+        ["кг", 0.1], ["м", 0.12], ["Н/м", 100], ["кг", 0.15], ["кг", 0.08],
+        ["м", 0.2], ["м", 0.1], ["м", 1.3], ["м", 0.8], ["кг", 0.85],
+        ["г", 50], ["с", 1], ["", 0.2], ["с", 0.9], null,
+        ["Н", 1.35], ["с", 1.2], ["кг", 1.2], ["Н", 6], ["м", 0.6],
+        ["кг", 10], ["м/с²", 4], ["м/с²", 2], ["кг", 2.2], ["Н", 2]
+      ]
+      // для задачи 21 ответа-числа нет, поэтому её здесь нет
+    };
+
+    // ---------- ДАННЫЕ справочных таблиц ----------
+    var referenceData = [
+      {
+        title: "Десятичные приставки",
+        head: ["Название", "Обозначение", "Множитель"],
+        rows: [
+          ["гига", "Г", "10<sup>9</sup>"],
+          ["мега", "М", "10<sup>6</sup>"],
+          ["кило", "к", "10<sup>3</sup>"],
+          ["гекто", "г", "10<sup>2</sup>"],
+          ["деци", "д", "10<sup>−1</sup>"],
+          ["санти", "с", "10<sup>−2</sup>"],
+          ["милли", "м", "10<sup>−3</sup>"],
+          ["микро", "мк", "10<sup>−6</sup>"],
+          ["нано", "н", "10<sup>−9</sup>"],
+          ["пико", "п", "10<sup>−12</sup>"]
+        ]
+      },
+      {
+        title: "Константы",
+        head: ["Величина", "Значение"],
+        rows: [
+          ["число π", "π = 3,14"],
+          ["ускорение свободного падения на Земле", "g = 10 м/с²"],
+          ["гравитационная постоянная", "G = 6,7·10<sup>−11</sup> Н·м²/кг²"],
+          ["универсальная газовая постоянная", "R = 8,31 Дж/(моль·К)"],
+          ["постоянная Больцмана", "k = 1,38·10<sup>−23</sup> Дж/К"],
+          ["постоянная Авогадро", "N<sub>A</sub> = 6·10<sup>23</sup> моль<sup>−1</sup>"],
+          ["скорость света в вакууме", "c = 3·10<sup>8</sup> м/с"],
+          ["коэффициент пропорциональности в законе Кулона", "k = 1/(4πε<sub>0</sub>) = 9·10<sup>9</sup> Н·м²/Кл²"],
+          ["электрическая постоянная", "ε<sub>0</sub> = 8,85·10<sup>−12</sup> Ф/м"],
+          ["модуль заряда электрона (элементарный электрический заряд)", "e = 1,6·10<sup>−19</sup> Кл"],
+          ["постоянная Планка", "h = 6,6·10<sup>−34</sup> Дж·с"]
+        ]
+      },
+      {
+        title: "Соотношения между единицами",
+        head: ["Что", "Соотношение"],
+        rows: [
+          ["температура", "0 К = −273 °С"],
+          ["атомная единица массы", "1 а.е.м. = 1,66·10<sup>−27</sup> кг"],
+          ["1 а.е.м. эквивалентна", "931,5 МэВ"],
+          ["электронвольт", "1 эВ = 1,6·10<sup>−19</sup> Дж"]
+        ]
+      },
+      {
+        title: "Масса частиц",
+        head: ["Частица", "Масса"],
+        rows: [
+          ["электрона", "9,1·10<sup>−31</sup> кг ≈ 5,5·10<sup>−4</sup> а.е.м."],
+          ["протона", "1,673·10<sup>−27</sup> кг ≈ 1,007 а.е.м."],
+          ["нейтрона", "1,675·10<sup>−27</sup> кг ≈ 1,008 а.е.м."]
+        ]
+      },
+      {
+        title: "Плотность",
+        head: ["Вещество", "кг/м³"],
+        rows: [
+          ["воды", "1000"], ["древесины (сосна)", "400"], ["керосина", "800"],
+          ["бензина", "710"], ["спирта", "800"], ["парафина", "900"],
+          ["льда", "900"], ["подсолнечного масла", "900"], ["алюминия", "2700"],
+          ["железа", "7800"], ["ртути", "13 600"], ["цинка", "7100"],
+          ["меди", "8900"], ["свинца", "11 350"], ["глицерина", "1260"]
+        ]
+      },
+      {
+        title: "Удельная теплоёмкость",
+        head: ["Вещество", "Дж/(кг·К)"],
+        rows: [
+          ["воды", "4,2·10<sup>3</sup>"], ["льда", "2,1·10<sup>3</sup>"], ["железа", "460"],
+          ["свинца", "130"], ["алюминия", "900"], ["меди", "380"],
+          ["чугуна", "500"], ["спирта", "2,4·10<sup>3</sup>"]
+        ]
+      },
+      {
+        title: "Удельная теплота",
+        head: ["Процесс", "Дж/кг"],
+        rows: [
+          ["парообразования воды", "2,3·10<sup>6</sup>"],
+          ["парообразования спирта", "9,0·10<sup>5</sup>"],
+          ["плавления льда", "3,3·10<sup>5</sup>"],
+          ["плавления стали", "7,8·10<sup>4</sup>"],
+          ["плавления свинца", "2,5·10<sup>4</sup>"]
+        ],
+        note: "Нормальные условия: давление 10<sup>5</sup> Па, температура 0 °С"
+      },
+      {
+        title: "Молярная масса",
+        head: ["Вещество", "кг/моль"],
+        rows: [
+          ["азота", "28·10<sup>−3</sup>"], ["аргона", "40·10<sup>−3</sup>"], ["водорода", "2·10<sup>−3</sup>"],
+          ["воздуха", "29·10<sup>−3</sup>"], ["воды", "18·10<sup>−3</sup>"], ["гелия", "4·10<sup>−3</sup>"],
+          ["кислорода", "32·10<sup>−3</sup>"], ["лития", "6·10<sup>−3</sup>"], ["неона", "20·10<sup>−3</sup>"],
+          ["углекислого газа", "44·10<sup>−3</sup>"]
+        ]
+      }
+    ];
+
+    function buildReference() {
+      var html = "";
+      for (var s = 0; s < referenceData.length; s++) {
+        var sec = referenceData[s];
+        html += '<div class="ref-section"><h3>' + sec.title + '</h3><table class="ref-table"><tr>';
+        for (var h = 0; h < sec.head.length; h++) html += "<th>" + sec.head[h] + "</th>";
+        html += "</tr>";
+        for (var r = 0; r < sec.rows.length; r++) {
+          html += "<tr>";
+          for (var c = 0; c < sec.rows[r].length; c++) html += "<td>" + sec.rows[r][c] + "</td>";
+          html += "</tr>";
+        }
+        html += "</table>";
+        if (sec.note) html += '<p class="ref-note">' + sec.note + "</p>";
+        html += "</div>";
+      }
+      document.getElementById("ref-body").innerHTML = html;
+    }
+
+    // ---------- ДАННЫЕ кодификатора (формулы) ----------
+    // Условные значки в записи формул (их превращает в HTML функция fmt):
+    //   {числитель§знаменатель}  дробь
+    //   @выражение@              квадратный корень
+    //   ~F~                      вектор (стрелка над буквой)
+    // Нижний индекс пишется как <sub>...</sub>, степень как <sup>...</sup>
+
+    // запись ядра: массовое число сверху, зарядовое снизу
+    function iso(a, z) {
+      return "<span class='iso'><i>" + a + "</i><i>" + z + "</i></span>";
+    }
+
+    var formulasData = [
+      {
+        name: "Механика",
+        groups: [
+          {
+            title: "Кинематика",
+            items: [
+              "Δ~r~ = ~r~(t<sub>2</sub>) − ~r~(t<sub>1</sub>) = (Δx, Δy, Δz)",
+              "Δ~r~<sub>1</sub> = Δ~r~<sub>2</sub> + Δ~r~<sub>0</sub>",
+              "~υ~ = {Δ~r~§Δt} = ~r~′, Δt → 0",
+              "υ<sub>x</sub> = {Δx§Δt} = x′, Δt → 0",
+              "~υ~<sub>1</sub> = ~υ~<sub>2</sub> + ~υ~<sub>0</sub>",
+              "~a~ = {Δ~υ~§Δt} = ~υ~′, Δt → 0",
+              "a<sub>x</sub> = {Δυ<sub>x</sub>§Δt} = (υ<sub>x</sub>)′, Δt → 0",
+              "x(t) = x<sub>0</sub> + υ<sub>0x</sub>t",
+              "υ<sub>x</sub>(t) = υ<sub>0x</sub> = const",
+              "x(t) = x<sub>0</sub> + υ<sub>0x</sub>t + {a<sub>x</sub>t²§2}",
+              "υ<sub>x</sub>(t) = υ<sub>0x</sub> + a<sub>x</sub>t, a<sub>x</sub> = const",
+              "υ<sub>2x</sub>² − υ<sub>1x</sub>² = 2a<sub>x</sub>(x<sub>2</sub> − x<sub>1</sub>)",
+              "S = {υ<sub>1</sub> + υ<sub>2</sub>§2} · t",
+              "x(t) = x<sub>0</sub> + υ<sub>0</sub>cosα · t",
+              "y(t) = y<sub>0</sub> + υ<sub>0</sub>sinα · t − {gt²§2}",
+              "υ<sub>x</sub>(t) = υ<sub>0</sub>cosα",
+              "υ<sub>y</sub>(t) = υ<sub>0</sub>sinα − gt",
+              "g<sub>x</sub> = 0, g<sub>y</sub> = −g = const",
+              "υ = ωR",
+              "ω = {2π§T}, ω = 2πν, T = {2πR§υ}",
+              "a<sub>цс</sub> = {υ²§R}, a<sub>цс</sub> = ω²R"
+            ]
+          },
+          {
+            title: "Динамика",
+            items: [
+              "ρ = {m§V}",
+              "~F~<sub>равнодейств</sub> = ~F~<sub>1</sub> + ~F~<sub>2</sub> + ...",
+              "~F~ = m~a~",
+              "Δ~p~ = ~F~Δt при ~F~ = const",
+              "~F~<sub>12</sub> = −~F~<sub>21</sub>",
+              "F = G{m<sub>1</sub>m<sub>2</sub>§R²}",
+              "mg = {GMm§(R<sub>0</sub> + h)²}",
+              "F<sub>x</sub> = −kx",
+              "F<sub>тр</sub> = μN",
+              "F<sub>тр</sub> ≤ μN",
+              "p = {F<sub>⊥</sub>§S}"
+            ]
+          },
+          {
+            title: "Статика и гидростатика",
+            items: [
+              "|M| = Fl",
+              "~r~<sub>ц.м.</sub> = {m<sub>1</sub>~r~<sub>1</sub> + m<sub>2</sub>~r~<sub>2</sub> + ...§m<sub>1</sub> + m<sub>2</sub> + ...}",
+              "M<sub>1</sub> + M<sub>2</sub> + ... = 0",
+              "~F~<sub>1</sub> + ~F~<sub>2</sub> + ... = 0",
+              "p = p<sub>0</sub> + ρgh",
+              "~F~<sub>Арх</sub> = −~P~<sub>вытесн</sub>",
+              "F<sub>Арх</sub> = ρgV<sub>вытесн</sub>"
+            ]
+          },
+          {
+            title: "Законы сохранения",
+            items: [
+              "~p~ = m~υ~",
+              "~p~ = ~p~<sub>1</sub> + ~p~<sub>2</sub> + ...",
+              "Δ~p~ = ~F~<sub>1 внешн</sub>Δt + ~F~<sub>2 внешн</sub>Δt + ...",
+              "Δ~p~ = 0, если ~F~<sub>1 внешн</sub> + ~F~<sub>2 внешн</sub> + ... = 0",
+              "A = |~F~| · |Δ~r~| · cosα = F<sub>x</sub> · Δx",
+              "P = {ΔA§Δt} = F · υ · cosα",
+              "E<sub>кин</sub> = {mυ²§2}",
+              "E<sub>кин</sub> = {p²§2m}",
+              "ΔE<sub>кин</sub> = A<sub>1</sub> + A<sub>2</sub> + ...",
+              "A<sub>12</sub> = E<sub>1 потенц</sub> − E<sub>2 потенц</sub> = −ΔE<sub>потенц</sub>",
+              "E<sub>потенц</sub> = mgh",
+              "E<sub>потенц</sub> = {kx²§2}",
+              "E<sub>мех</sub> = E<sub>кин</sub> + E<sub>потенц</sub>",
+              "ΔE<sub>мех</sub> = A<sub>всех непотенц. сил</sub>",
+              "ΔE<sub>мех</sub> = 0, если A<sub>всех непотенц. сил</sub> = 0"
+            ]
+          },
+          {
+            title: "Колебания и волны",
+            items: [
+              "x(t) = A sin(ωt + φ<sub>0</sub>)",
+              "υ<sub>x</sub>(t) = x′",
+              "a<sub>x</sub>(t) = (υ<sub>x</sub>)′ = −ω²x(t)",
+              "a<sub>x</sub> + ω²x = 0",
+              "ma<sub>x</sub> = −kx, k = mω²",
+              "{mυ²§2} + {kx²§2} = {mυ<sub>max</sub>²§2} = {kA²§2} = const",
+              "υ<sub>max</sub> = ωA",
+              "a<sub>max</sub> = ω²A",
+              "a<sub>max</sub> = ωυ<sub>max</sub>",
+              "T = {2π§ω}, T = {1§ν}",
+              "T = 2π@{l§g}@",
+              "T = 2π@{m§k}@",
+              "ω = @{g§l}@, ω = @{k§m}@",
+              "λ = υT, λ = {υ§ν}"
+            ]
+          }
+        ]
+      },
+      {
+        name: "МКТ и термодинамика",
+        groups: [
+          {
+            title: "Молекулярная физика",
+            items: [
+              "ν = {N§N<sub>A</sub>}, ν = {m§μ}",
+              "p = {1§3}m<sub>0</sub>n<span class='ov'>υ²</span>",
+              "p = {2§3}n · {m<sub>0</sub><span class='ov'>υ²</span>§2}",
+              "p = {2§3}n · <span class='ov'>ε</span><sub>пост</sub>",
+              "m<sub>0</sub> = {μ§N<sub>A</sub>}, n = {N§V}",
+              "T = t° + 273 K",
+              "<span class='ov'>ε</span><sub>пост</sub> = {m<sub>0</sub><span class='ov'>υ²</span>§2} = {3§2}kT",
+              "p = nkT",
+              "pV = {m§μ}RT",
+              "pV = νRT",
+              "pV = NkT",
+              "p = {ρRT§μ}",
+              "{pV§T} = const при ν = const",
+              "U = {3§2}νRT",
+              "U = {3§2}NkT",
+              "U = {3§2}{m§μ}RT",
+              "U = νc<sub>υ</sub>T",
+              "U = {3§2}pV",
+              "p = p<sub>1</sub> + p<sub>2</sub> + ...",
+              "pV = const при T = const",
+              "{p§T} = const при V = const",
+              "{V§T} = const при p = const",
+              "φ = {p<sub>пара</sub>(T)§p<sub>насыщ.пара</sub>(T)}",
+              "φ = {ρ<sub>пара</sub>(T)§ρ<sub>насыщ.пара</sub>(T)}"
+            ]
+          },
+          {
+            title: "Термодинамика",
+            items: [
+              "Q = cmΔT",
+              "Q = Lm",
+              "Q = λm",
+              "Q = qm",
+              "A = pΔV",
+              "Q<sub>12</sub> = ΔU<sub>12</sub> + A<sub>12</sub> = (U<sub>2</sub> − U<sub>1</sub>) + A<sub>12</sub>",
+              "Q<sub>12</sub> = 0 ⇒ A<sub>12</sub> = U<sub>1</sub> − U<sub>2</sub> = −ΔU<sub>12</sub>",
+              "η = {A<sub>за цикл</sub>§Q<sub>нагр</sub>}",
+              "η = {Q<sub>нагр</sub> − |Q<sub>хол</sub>|§Q<sub>нагр</sub>}",
+              "η = 1 − {|Q<sub>хол</sub>|§Q<sub>нагр</sub>}",
+              "max η = η<sub>Карно</sub> = {T<sub>нагр</sub> − T<sub>хол</sub>§T<sub>нагр</sub>}",
+              "max η = η<sub>Карно</sub> = 1 − {T<sub>хол</sub>§T<sub>нагр</sub>}",
+              "Q<sub>1</sub> + Q<sub>2</sub> + Q<sub>3</sub> + ... = 0"
+            ]
+          }
+        ]
+      },
+      {
+        name: "Электродинамика",
+        groups: [
+          {
+            title: "Электрическое поле",
+            items: [
+              "F = k{|q<sub>1</sub>| · |q<sub>2</sub>|§εr²}",
+              "F = {1§4πεε<sub>0</sub>} · {|q<sub>1</sub>| · |q<sub>2</sub>|§r²}",
+              "~E~ = {~F~§q<sub>пробный</sub>}",
+              "E<sub>r</sub> = k{q§r²}",
+              "~E~ = const",
+              "A<sub>12</sub> = q(φ<sub>1</sub> − φ<sub>2</sub>)",
+              "A<sub>12</sub> = −qΔφ",
+              "A<sub>12</sub> = qU",
+              "W = qφ",
+              "A = −ΔW",
+              "φ = {W§q}",
+              "U = Ed",
+              "~E~ = ~E~<sub>1</sub> + ~E~<sub>2</sub> + ...",
+              "φ = φ<sub>1</sub> + φ<sub>2</sub> + ...",
+              "C = {q§U}",
+              "C = {εε<sub>0</sub>S§d}",
+              "C = {ε<sub>0</sub>S§d}",
+              "q = q<sub>1</sub> + q<sub>2</sub> + ..., U<sub>1</sub> = U<sub>2</sub> = ...",
+              "C<sub>паралл</sub> = C<sub>1</sub> + C<sub>2</sub> + ...",
+              "U = U<sub>1</sub> + U<sub>2</sub> + ..., q<sub>1</sub> = q<sub>2</sub> = ...",
+              "{1§C<sub>посл</sub>} = {1§C<sub>1</sub>} + {1§C<sub>2</sub>} + ...",
+              "W<sub>C</sub> = {qU§2}",
+              "W<sub>C</sub> = {CU²§2}",
+              "W<sub>C</sub> = {q²§2C}"
+            ]
+          },
+          {
+            title: "Постоянный ток",
+            items: [
+              "I = {Δq§Δt}",
+              "q = It",
+              "I = {U§R}",
+              "R = ρ{l§S}",
+              "ℰ = {A<sub>сторонних сил</sub>§q}",
+              "ℰ = IR + Ir",
+              "I = {ℰ§R + r}",
+              "I = I<sub>1</sub> + I<sub>2</sub> + ..., U<sub>1</sub> = U<sub>2</sub> = ...",
+              "{1§R<sub>паралл</sub>} = {1§R<sub>1</sub>} + {1§R<sub>2</sub>} + ...",
+              "U = U<sub>1</sub> + U<sub>2</sub> + ..., I<sub>1</sub> = I<sub>2</sub> = ...",
+              "R<sub>посл</sub> = R<sub>1</sub> + R<sub>2</sub> + ...",
+              "A = IUt",
+              "Q = I²Rt",
+              "Q = A = {U²§R}t",
+              "P = {ΔA§Δt} = IU",
+              "P = I²R",
+              "P = {U²§R}",
+              "P<sub>ℰ</sub> = {ΔA<sub>ст. сил</sub>§Δt} = ℰI"
+            ]
+          },
+          {
+            title: "Магнитное поле",
+            items: [
+              "~B~ = ~B~<sub>1</sub> + ~B~<sub>2</sub> + ...",
+              "F<sub>A</sub> = IBl sinα",
+              "F<sub>Лор</sub> = |q|υB sinα"
+            ]
+          },
+          {
+            title: "Электромагнитная индукция",
+            items: [
+              "Φ = B<sub>n</sub>S = BS cosα",
+              "ℰ<sub>i</sub> = −{ΔΦ§Δt} = −Φ′",
+              "|ℰ<sub>i</sub>| = Blυ sinα",
+              "|ℰ<sub>i</sub>| = Blυ",
+              "L = {Φ§I}",
+              "Φ = LI",
+              "ℰ<sub>si</sub> = −L{ΔI§Δt} = −LI′",
+              "W<sub>L</sub> = {LI²§2}",
+              "W<sub>L</sub> = {Φ²§2L}"
+            ]
+          },
+          {
+            title: "Электромагнитные колебания и волны",
+            items: [
+              "q(t) = q<sub>max</sub> sin(ωt + φ<sub>0</sub>)",
+              "I(t) = q′ = ωq<sub>max</sub> cos(ωt + φ<sub>0</sub>) = I<sub>max</sub> cos(ωt + φ<sub>0</sub>)",
+              "T = 2π@LC@",
+              "ω = {2π§T}, ω = {1§@LC@}",
+              "q<sub>max</sub> = {I<sub>max</sub>§ω}",
+              "{CU²§2} + {LI²§2} = {CU<sub>max</sub>²§2} = {LI<sub>max</sub>²§2} = const",
+              "~E~ ⊥ ~B~ ⊥ ~c~"
+            ]
+          },
+          {
+            title: "Оптика",
+            items: [
+              "α = β",
+              "n<sub>1</sub> sinα = n<sub>2</sub> sinβ",
+              "n<sub>абс</sub> = {c§υ}",
+              "n<sub>отн</sub> = {n<sub>2</sub>§n<sub>1</sub>}, n<sub>отн</sub> = {υ<sub>1</sub>§υ<sub>2</sub>}",
+              "ν<sub>1</sub> = ν<sub>2</sub>, n<sub>1</sub>λ<sub>1</sub> = n<sub>2</sub>λ<sub>2</sub>",
+              "sin α<sub>пр</sub> = {1§n<sub>отн</sub>}, sin α<sub>пр</sub> = {n<sub>2</sub>§n<sub>1</sub>}",
+              "D = {1§F}",
+              "{1§d} + {1§f} = {1§F}",
+              "Г = {h§H}, Г = {|f|§d}",
+              "максимумы: Δ = 2m{λ§2}, m = 0, ±1, ±2, ±3, ...",
+              "минимумы: Δ = (2m + 1){λ§2}, m = 0, ±1, ±2, ±3, ...",
+              "d sinφ<sub>m</sub> = mλ, m = 0, ±1, ±2, ±3, ..."
+            ]
+          }
+        ]
+      },
+      {
+        name: "Квантовая физика",
+        groups: [
+          {
+            title: "Фотоны и фотоэффект",
+            items: [
+              "E = hν",
+              "E = {hc§λ}",
+              "E = pc",
+              "p = {E§c}",
+              "p = {hν§c}",
+              "p = {h§λ}",
+              "E<sub>фотона</sub> = A<sub>выхода</sub> + E<sub>кин max</sub>",
+              "E<sub>фотона</sub> = hν",
+              "E<sub>фотона</sub> = {hc§λ}",
+              "A<sub>выхода</sub> = hν<sub>кр</sub>",
+              "A<sub>выхода</sub> = {hc§λ<sub>кр</sub>}",
+              "E<sub>кин max</sub> = {mυ<sub>max</sub>²§2}",
+              "E<sub>кин max</sub> = eU<sub>зап</sub>"
+            ]
+          },
+          {
+            title: "Физика атома",
+            items: [
+              "hν<sub>mn</sub> = {hc§λ<sub>mn</sub>} = |E<sub>n</sub> − E<sub>m</sub>|",
+              "E<sub>n</sub> = −{13,6 эВ§n²}, n = 1, 2, 3, ..."
+            ]
+          },
+          {
+            title: "Физика атомного ядра",
+            items: [
+              iso("A", "Z") + "X → " + iso("A−4", "Z−2") + "Y + " + iso("4", "2") + "He",
+              iso("A", "Z") + "X → " + iso("A", "Z+1") + "Y + " + iso("0", "−1") + "e + <span class='ov'>ν</span><sub>e</sub>",
+              iso("A", "Z") + "X → " + iso("A", "Z−1") + "Y + " + iso("0", "+1") + "e + ν<sub>e</sub>",
+              "N(t) = N<sub>0</sub> · 2<sup>−t/T</sup>",
+              "m(t) = m<sub>0</sub> · 2<sup>−t/T</sup>"
+            ]
+          }
+        ]
+      }
+    ];
+
+    // превращает условные значки в настоящий HTML
+    function fmt(s) {
+      s = s.replace(/@([^@]+)@/g, "<span class='rt'>√<span class='rt-in'>$1</span></span>");      // корень
+      s = s.replace(/~([^~]+)~/g, "<span class='vec'>$1</span>");                                  // вектор
+      s = s.replace(/\{([^{}§]+)§([^{}§]+)\}/g,
+        "<span class='fr'><span class='num'>$1</span><span class='den'>$2</span></span>");         // дробь
+      return s;
+    }
+
+    var currentFormulaTab = 0;
+
+    // кнопки разделов (Механика, МКТ и термодинамика, ...)
+    function buildFormulaTabs() {
+      var html = "";
+      for (var i = 0; i < formulasData.length; i++) {
+        html += '<button class="tab-btn" id="tab-' + i + '" onclick="showFormulaSection(' + i + ')">' +
+                formulasData[i].name + '</button>';
+      }
+      document.getElementById("formula-tabs").innerHTML = html;
+    }
+
+    // показать формулы выбранного раздела
+    function showFormulaSection(index) {
+      currentFormulaTab = index;
+      var section = formulasData[index];
+      var html = "";
+
+      for (var g = 0; g < section.groups.length; g++) {
+        var group = section.groups[g];
+        html += '<div class="f-group"><h3>' + group.title + '</h3><div class="f-grid">';
+        for (var k = 0; k < group.items.length; k++) {
+          html += '<div class="f">' + fmt(group.items[k]) + '</div>';
+        }
+        html += '</div></div>';
+      }
+      document.getElementById("formula-body").innerHTML = html;
+
+      for (var t = 0; t < formulasData.length; t++) {
+        document.getElementById("tab-" + t).className = (t === index) ? "tab-btn active" : "tab-btn";
+      }
+    }
+
+    // ---------- Прогресс (запоминается в браузере) ----------
+    var solved = {};
+
+    function loadSolved() {
+      try {
+        var saved = localStorage.getItem("solvedTasks");
+        if (saved) solved = JSON.parse(saved);
+      } catch (e) {
+        solved = {};
+      }
+    }
+
+    function saveSolved() {
+      try {
+        localStorage.setItem("solvedTasks", JSON.stringify(solved));
+      } catch (e) { }
+    }
+
+    function isSolved(variantNum, taskNum) {
+      return solved[taskNum + "_" + variantNum] === true;
+    }
+
+    function setSolved(variantNum, taskNum, value) {
+      var key = taskNum + "_" + variantNum;
+      if (value) solved[key] = true;
+      else delete solved[key];
+      saveSolved();
+      updateProgress();
+    }
+
+    function updateProgress() {
+      var total = 0;
+      for (var t = 21; t <= 26; t++) {
+        var count = 0;
+        for (var v = 1; v <= totalVariants; v++) {
+          if (isSolved(v, t)) count++;
+        }
+        total += count;
+        document.getElementById("done-" + t).innerText = "решено " + count + " из " + totalVariants;
+      }
+      var all = 6 * totalVariants;
+      document.getElementById("progress-text").innerText = total + " из " + all;
+      document.getElementById("bar-fill").style.width = (total / all * 100) + "%";
+    }
+
+    function resetProgress() {
+      if (confirm("Сбросить весь прогресс? Отметки о решённых задачах пропадут.")) {
+        solved = {};
+        saveSolved();
+        updateProgress();
+      }
+    }
+
+    function openRandomTask() {
+      var candidates = [];
+      for (var t = 21; t <= 26; t++) {
+        for (var v = 1; v <= totalVariants; v++) {
+          if (!isSolved(v, t)) candidates.push([v, t]);
+        }
+      }
+      if (candidates.length === 0) {
+        alert("Вы решили все задачи! Можно сбросить прогресс и начать заново.");
+        return;
+      }
+      var pick = candidates[Math.floor(Math.random() * candidates.length)];
+      openTaskWindow(pick[0], pick[1]);
+    }
+
+    // ---------- НОВОЕ: выбор папки с картинками ----------
+    // Варианты 1-15 лежат в папках tasks1 и solutions1, варианты 16-30 в папках tasks2 и solutions2
+    function getFolder(name, variantNum) {
+      return name + (variantNum <= 15 ? "1" : "2");
+    }
+
+    // ---------- Экраны ----------
+    var refReturn = "main";
+    var formulasReturn = "main";
+
+    function openReference(from) {
+      refReturn = from;
+      document.getElementById("main").style.display = "none";
+      document.getElementById("task-window").style.display = "none";
+      document.getElementById("reference").style.display = "block";
+      window.scrollTo(0, 0);
+    }
+
+    function closeReference() {
+      document.getElementById("reference").style.display = "none";
+      document.getElementById(refReturn).style.display = "block";
+      window.scrollTo(0, 0);
+    }
+
+    function openFormulas(from) {
+      formulasReturn = from;
+      document.getElementById("main").style.display = "none";
+      document.getElementById("task-window").style.display = "none";
+      document.getElementById("formulas").style.display = "block";
+      window.scrollTo(0, 0);
+    }
+
+    function closeFormulas() {
+      document.getElementById("formulas").style.display = "none";
+      document.getElementById(formulasReturn).style.display = "block";
+      window.scrollTo(0, 0);
+    }
+
+    function showVariants(taskNum) {
+      currentTaskNumber = taskNum;
+      var list = document.getElementById("list");
+      list.innerHTML = "";
+
+      for (var v = 1; v <= totalVariants; v++) {
+        var done = isSolved(v, taskNum);
+        list.innerHTML +=
+          '<div class="zadacha' + (done ? ' done' : '') + '">' +
+            '<div class="var-info">' + (done ? '✓ ' : '') + 'Вариант ' + v + '</div>' +
+            '<button class="open-btn" onclick="openTaskWindow(' + v + ', ' + taskNum + ')">Открыть</button>' +
+          '</div>';
+      }
+
+      document.getElementById("variants-title").innerText = "Задание №" + taskNum + " — выберите вариант";
+      document.getElementById("main").style.display = "none";
+      document.getElementById("task-window").style.display = "none";
+      document.getElementById("result").style.display = "block";
+    }
+
+    function getAnswerData(variantNum, taskNum) {
+      if (!answers[taskNum]) return null;
+      return answers[taskNum][variantNum - 1];
+    }
+
+    function updateMarkButton() {
+      var btn = document.getElementById("mark-btn");
+      if (isSolved(currentVariant, currentTaskNumber)) {
+        btn.innerText = "✓ Отмечено как решённое (нажмите, чтобы снять отметку)";
+      } else {
+        btn.innerText = "Отметить как решённую";
+      }
+    }
+
+    function toggleMark() {
+      setSolved(currentVariant, currentTaskNumber, !isSolved(currentVariant, currentTaskNumber));
+      updateMarkButton();
+    }
+
+    function openTaskWindow(variantNum, taskNum) {
+      currentVariant = variantNum;
+      currentTaskNumber = taskNum;
+
+      document.getElementById("task-window-title").innerText =
+        "Вариант " + variantNum + " • Задание №" + taskNum;
+
+      document.getElementById("prev-btn").disabled = (variantNum <= 1);
+      document.getElementById("next-btn").disabled = (variantNum >= totalVariants);
+      document.getElementById("nav-info").innerText = "вариант " + variantNum + " из " + totalVariants;
+
+      // ИЗМЕНЕНО: папка выбирается по номеру варианта (tasks1 или tasks2)
+      var fileName = getFolder("tasks", variantNum) + "/v" + variantNum + "_" + taskNum + ".png";
+      document.getElementById("task-content").innerHTML =
+        '<img src="' + fileName + '" alt="Вариант ' + variantNum + ', задача ' + taskNum + '" ' +
+        'onerror="this.outerHTML=\'<p>Не найден файл: ' + fileName + '</p>\'">';
+
+      document.getElementById("answer-input").value = "";
+      document.getElementById("answer-result").innerText = "";
+      document.getElementById("answer-result").className = "";
+      document.getElementById("solution-content").innerHTML = "";
+      document.getElementById("solution-btn").innerText = "Показать решение";
+
+      var data = getAnswerData(variantNum, taskNum);
+      var row = document.getElementById("answer-row");
+      var hint = document.getElementById("answer-hint");
+      var markBtn = document.getElementById("mark-btn");
+      var solBtn = document.getElementById("solution-btn");
+
+      if (data) {
+        row.style.display = "flex";
+        markBtn.style.display = "none";
+        document.getElementById("unit-label").innerText = data[0] === "" ? "(без единиц)" : data[0];
+        if (Array.isArray(data[1])) {
+          hint.innerText = "В этой задаче два ответа: введите их через точку с запятой, например 10; 20";
+        } else {
+          hint.innerText = "Введите только число. Дробную часть можно писать через запятую или точку.";
+        }
+
+        // решение скрыто, пока пользователь не введёт ответ
+        // (если задача уже решена раньше, кнопка доступна сразу)
+        if (isSolved(variantNum, taskNum)) {
+          solBtn.style.display = "";
+          document.getElementById("answer-result").innerText = "✓ Эта задача уже решена";
+          document.getElementById("answer-result").className = "ok";
+        } else {
+          solBtn.style.display = "none";
+        }
+      } else {
+        row.style.display = "none";
+        markBtn.style.display = "inline-block";
+        updateMarkButton();
+        solBtn.style.display = "";      // вводить нечего, поэтому решение доступно сразу
+        if (taskNum === 21) {
+          hint.innerText = "Задача 21 с развёрнутым ответом: числа здесь нет. Запишите объяснение, сверьтесь с решением и отметьте задачу.";
+        } else {
+          hint.innerText = "В этой задаче ответ записан формулой, сайт не умеет её проверять. Сверьтесь с решением и отметьте задачу.";
+        }
+      }
+
+      document.getElementById("main").style.display = "none";
+      document.getElementById("result").style.display = "none";
+      document.getElementById("task-window").style.display = "block";
+      window.scrollTo(0, 0);
+    }
+
+    function prevVariant() {
+      if (currentVariant > 1) openTaskWindow(currentVariant - 1, currentTaskNumber);
+    }
+
+    function nextVariant() {
+      if (currentVariant < totalVariants) openTaskWindow(currentVariant + 1, currentTaskNumber);
+    }
+
+    // ---------- Проверка ответа ----------
+    function parseNumber(text) {
+      var s = text.toLowerCase().replace(/,/g, ".").replace(/\s+/g, "").replace(/−/g, "-");
+      var m = s.match(/^([-+]?\d*\.?\d+)\/(\d*\.?\d+)/);
+      if (m) return parseFloat(m[1]) / parseFloat(m[2]);
+      m = s.match(/^([-+]?\d*\.?\d+)(?:e|[*·×x]10\^?)\(?([-+]?\d+)\)?/);
+      if (m) return parseFloat(m[1]) * Math.pow(10, parseFloat(m[2]));
+      m = s.match(/^[-+]?\d*\.?\d+/);
+      if (m) return parseFloat(m[0]);
+      return NaN;
+    }
+
+    function decimalsOf(x) {
+      var s = String(x);
+      if (s.indexOf("e") !== -1) return 0;
+      var p = s.indexOf(".");
+      return p === -1 ? 0 : s.length - p - 1;
+    }
+
+    function isClose(user, right) {
+      var a = Math.abs(user);
+      var b = Math.abs(right);
+      var tol = 0.03 * b;
+      var d = decimalsOf(right);
+      if (d > 0) tol = Math.max(tol, 0.5 * Math.pow(10, -d));
+      return Math.abs(a - b) <= tol;
+    }
+
+    function checkAnswer() {
+      var result = document.getElementById("answer-result");
+      var input = document.getElementById("answer-input").value.trim();
+      var data = getAnswerData(currentVariant, currentTaskNumber);
+      if (!data) return;
+
+      if (input === "") {
+        result.innerText = "Введите ответ.";
+        result.className = "warn";
+        return;
+      }
+
+      var parts = input.split(";");
+      var userNums = [];
+      for (var i = 0; i < parts.length; i++) {
+        var n = parseNumber(parts[i]);
+        if (isNaN(n)) {
+          result.innerText = "Не удалось прочитать число. Пример: 2,5";
+          result.className = "warn";
+          return;
+        }
+        userNums.push(n);
+      }
+
+      // ответ введён и прочитан, значит решение теперь можно открыть
+      document.getElementById("solution-btn").style.display = "";
+
+      var correct = false;
+      for (var k = 1; k < data.length; k++) {
+        var right = Array.isArray(data[k]) ? data[k] : [data[k]];
+        if (right.length !== userNums.length) continue;
+        var all = true;
+        for (var j = 0; j < right.length; j++) {
+          if (!isClose(userNums[j], right[j])) all = false;
+        }
+        if (all) correct = true;
+      }
+
+      if (correct) {
+        result.innerText = "✓ Верно! Можно посмотреть решение.";
+        result.className = "ok";
+        setSolved(currentVariant, currentTaskNumber, true);
+      } else {
+        result.innerText = "✗ Неверно. Попробуйте ещё раз или посмотрите решение.";
+        result.className = "bad";
+      }
+    }
+
+    // ---------- Решение ----------
+    function toggleSolution() {
+      var box = document.getElementById("solution-content");
+      var btn = document.getElementById("solution-btn");
+
+      if (box.innerHTML !== "") {
+        box.innerHTML = "";
+        btn.innerText = "Показать решение";
+        return;
+      }
+
+      // ИЗМЕНЕНО: папка выбирается по номеру варианта (solutions1 или solutions2)
+      var fileName = getFolder("solutions", currentVariant) + "/s" + currentVariant + "_" + currentTaskNumber + ".png";
+      box.innerHTML =
+        '<img src="' + fileName + '" alt="Решение" ' +
+        'onerror="this.outerHTML=\'<p>Не найден файл: ' + fileName + '</p>\'">';
+      btn.innerText = "Скрыть решение";
+    }
+
+    // ---------- Кнопки «Назад» ----------
+    function goToVariants() {
+      showVariants(currentTaskNumber);
+    }
+
+    function goToMain() {
+      document.getElementById("result").style.display = "none";
+      document.getElementById("main").style.display = "block";
+    }
+
+    // ---------- Запуск ----------
+    buildReference();
+    buildFormulaTabs();
+    showFormulaSection(0);    // по умолчанию открыта «Механика»
+    loadSolved();
+    updateProgress();
+  </script>
+
+</body>
+</html>
